@@ -1,0 +1,19 @@
+html {
+  font-size: 20px
+}
+
+a {
+  color: #000000;
+}
+
+a:link {
+  color: #000000;
+}
+
+a:hover {
+  color: #686868 !important;
+}
+
+a:visited {
+  color: #000000;
+}

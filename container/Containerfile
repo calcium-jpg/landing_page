@@ -1,0 +1,20 @@
+FROM golang:1.25
+
+EXPOSE 8080/tcp
+
+RUN adduser --no-create-home user
+RUN mkdir /data
+RUN chown user /data
+
+WORKDIR /data
+
+COPY go.mod ./
+RUN go mod download
+
+COPY . .
+RUN go build -v -o /usr/local/bin/app ./...
+RUN rm main.go go.mod
+
+USER user
+
+CMD ["app"]
